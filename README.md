@@ -11,6 +11,12 @@ python cleanroom.py examples/observations.csv --output report.json
 
 Input columns: `timestamp,value`. Timestamps must be timezone-aware ISO 8601 values, such as `2026-11-05T09:00:00Z`. Duplicate detection uses normalized UTC timestamps and keeps the first valid occurrence.
 
+## C++ companion
+
+A bounded C++11 `Aggregator` is available in `cpp/core.hpp`. It stores timestamped finite values, keeps the first sample for duplicate timestamps, checks accumulated sums for overflow and computes summaries over half-open UTC epoch-second intervals. It is an in-memory helper; the Python CLI remains authoritative for timezone-aware ISO-8601 CSV parsing and row-level rejection diagnostics.
+
+Host build: `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure`.
+
 ## Tests
 
 ```bash
